@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mumbai Hearing Clinic | Pure Clarity of Life</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animated Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 50px) scale(1.2); }
+        }
+
+        /* Sound Visualizer Animation */
+        .bar {
+            width: 12px;
+            border-radius: 50px;
+            background: linear-gradient(to top, rgba(6, 182, 212, 0.2), #06b6d4);
+            animation: equalize 1.5s infinite ease-in-out;
+        }
+
+        @keyframes equalize {
+            0%, 100% { height: 40px; }
+            50% { height: 200px; }
+        }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 transition-colors duration-500">
+
+    <!-- Loading Screen -->
+    <div id="loader" class="fixed inset-0 z-[100] bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="relative mb-8">
+            <div class="w-20 h-20 rounded-3xl bg-cyan-500 flex items-center justify-center animate-pulse">
+                <i data-lucide="volume-2" class="text-white w-10 h-10"></i>
+            </div>
+            <div class="absolute -inset-4 border-2 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin"></div>
+        </div>
+        <h2 class="text-white text-lg font-bold tracking-[0.3em] uppercase">Mumbai Hearing</h2>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-cyan-500 rounded-xl shadow-lg shadow-cyan-500/30">
+                    <i data-lucide="volume-2" class="text-white w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-tight block leading-none">Mumbai Hearing</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-cyan-500 font-bold">Clinic</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-sm font-semibold hover:text-cyan-500 transition-colors">Home</a>
+                <a href="#about" class="text-sm font-semibold hover:text-cyan-500 transition-colors">About</a>
+                <a href="#services" class="text-sm font-semibold hover:text-cyan-500 transition-colors">Services</a>
+                <a href="#contact" class="text-sm font-semibold hover:text-cyan-500 transition-colors">Contact</a>
+                <button class="bg-slate-950 text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-xl hover:bg-cyan-600 transition-all">Book Now</button>
+            </div>
+
+            <button class="md:hidden" onclick="toggleMenu()">
+                <i data-lucide="menu" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-100 flex-col p-6 gap-4 shadow-xl">
+            <a href="#home" onclick="toggleMenu()" class="text-lg font-bold">Home</a>
+            <a href="#about" onclick="toggleMenu()" class="text-lg font-bold">About</a>
+            <a href="#services" onclick="toggleMenu()" class="text-lg font-bold">Services</a>
+            <a href="#contact" onclick="toggleMenu()" class="text-lg font-bold">Contact</a>
+            <button class="w-full bg-cyan-500 text-white py-4 rounded-2xl font-bold">Book Consultation</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="blob w-[500px] h-[500px] bg-cyan-500/10 -top-20 -left-20"></div>
+        <div class="blob w-[600px] h-[600px] bg-indigo-500/10 bottom-0 -right-20" style="animation-delay: -5s;"></div>
+
+        <div class="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 rounded-full mb-6">
+                    <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-600">5.0 Rated Specialists</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-6">
+                    Experience the <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-indigo-600">Purest Clarity</span> of Life.
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
+                    Restoring the symphony of sounds you've been missing. Mumbai Hearing Clinic provides world-class diagnostic solutions in the heart of Kolhapur.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-cyan-500 text-white px-8 py-4 rounded-2xl font-bold flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:scale-105 transition-transform">
+                        Start Your Journey <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <button class="px-8 py-4 rounded-2xl font-bold border border-slate-200 hover:bg-slate-50 transition-colors">
+                        View Collections
+                    </button>
+                </div>
+            </div>
+
+            <div class="hidden lg:flex justify-center items-center relative h-[500px]">
+                <!-- Visualizer -->
+                <div class="flex gap-2 items-center">
+                    <div class="bar" style="animation-delay: 0.1s;"></div>
+                    <div class="bar" style="animation-delay: 0.3s;"></div>
+                    <div class="bar" style="animation-delay: 0.2s;"></div>
+                    <div class="bar" style="animation-delay: 0.5s;"></div>
+                    <div class="bar" style="animation-delay: 0.4s;"></div>
+                    <div class="bar" style="animation-delay: 0.6s;"></div>
+                    <div class="bar" style="animation-delay: 0.2s;"></div>
+                    <div class="bar" style="animation-delay: 0.8s;"></div>
+                </div>
+                <!-- Glass Card Overlay -->
+                <div class="absolute top-20 right-0 glass p-6 rounded-3xl shadow-2xl reveal active transition-all" style="transition-delay: 0.5s">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="p-3 bg-indigo-500 rounded-2xl text-white">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Digital Mapping</h4>
+                            <p class="text-xs text-slate-500">Perfect Precision Tuning</p>
+                        </div>
+                    </div>
+                    <div class="h-1.5 w-40 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-cyan-500 w-[85%]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mb-16 reveal">
+                <h2 class="text-sm font-bold uppercase tracking-widest text-cyan-500 mb-4 flex items-center gap-2">
+                    <div class="w-12 h-[2px] bg-cyan-500"></div> Our Services
+                </h2>
+                <p class="text-4xl font-bold text-slate-900">
+                    Comprehensive Hearing Care Designed for Modern Living.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="p-8 rounded-[2.5rem] bg-white border border-slate-100 shadow-xl hover:-translate-y-2 transition-all group reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-cyan-50 flex items-center justify-center text-cyan-500 mb-8 group-hover:bg-cyan-500 group-hover:text-white transition-all">
+                        <i data-lucide="ear" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Hearing Diagnostics</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Advanced audiometric testing using state-of-the-art digital equipment to pinpoint exact hearing needs.</p>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="p-8 rounded-[2.5rem] bg-white border border-slate-100 shadow-xl hover:-translate-y-2 transition-all group reveal" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 rounded-2xl bg-cyan-50 flex items-center justify-center text-cyan-500 mb-8 group-hover:bg-cyan-500 group-hover:text-white transition-all">
+                        <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Premium Hearing Aids</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">A curated collection of the world's most discreet and powerful digital hearing solutions.</p>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="p-8 rounded-[2.5rem] bg-white border border-slate-100 shadow-xl hover:-translate-y-2 transition-all group reveal" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 rounded-2xl bg-cyan-50 flex items-center justify-center text-cyan-500 mb-8 group-hover:bg-cyan-500 group-hover:text-white transition-all">
+                        <i data-lucide="truck" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Home Delivery</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Doorstep delivery of hearing aid batteries and accessories across Kolhapur city.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24">
+        <div class="container mx-auto px-6 reveal">
+            <div class="bg-slate-900 rounded-[3rem] overflow-hidden flex flex-col lg:row">
+                <div class="flex flex-col lg:flex-row">
+                    <div class="lg:w-1/2 p-12 lg:p-20 text-white">
+                        <h2 class="text-4xl font-bold mb-8">Visit Our Clinic</h2>
+                        <div class="space-y-8">
+                            <div class="flex gap-6">
+                                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-cyan-400">
+                                    <i data-lucide="map-pin"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Location</h4>
+                                    <p class="text-slate-400">Shop No 1, Desai Complex, Rajarampuri 3rd Ln, Kolhapur</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-cyan-400">
+                                    <i data-lucide="phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Call Us</h4>
+                                    <p class="text-slate-400">098200 46595</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-cyan-400">
+                                    <i data-lucide="clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Hours</h4>
+                                    <p class="text-slate-400">Open until 6:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 bg-white p-12 lg:p-20">
+                        <h3 class="text-2xl font-bold mb-8">Send a Message</h3>
+                        <form class="space-y-6">
+                            <input type="text" placeholder="Name" class="w-full px-6 py-4 rounded-2xl border border-slate-200 focus:border-cyan-500 outline-none">
+                            <input type="tel" placeholder="Phone" class="w-full px-6 py-4 rounded-2xl border border-slate-200 focus:border-cyan-500 outline-none">
+                            <textarea placeholder="How can we help?" rows="4" class="w-full px-6 py-4 rounded-2xl border border-slate-200 focus:border-cyan-500 outline-none"></textarea>
+                            <button type="button" class="w-full bg-cyan-500 text-white py-4 rounded-2xl font-bold shadow-xl shadow-cyan-500/20">Book Appointment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 text-slate-500">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-2 mb-8">
+                <div class="p-2 bg-cyan-500 rounded-lg">
+                    <i data-lucide="volume-2" class="text-white w-4 h-4"></i>
+                </div>
+                <span class="text-white font-bold">Mumbai Hearing Clinic</span>
+            </div>
+            <p class="text-sm">© 2024 Mumbai Hearing Clinic. Proudly serving Kolhapur. LGBTQ+ Friendly.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Loading Screen
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 700);
+            }, 1500);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('glass', 'py-4', 'shadow-lg');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.remove('glass', 'py-4', 'shadow-lg');
+                nav.classList.add('py-6');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            const isHidden = menu.classList.contains('hidden');
+            
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        // Intersection Observer for Scroll Reveals
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Sync visualizer bars (random height offsets)
+        const bars = document.querySelectorAll('.bar');
+        bars.forEach(bar => {
+            bar.style.animationDuration = (1 + Math.random()) + 's';
+        });
+    </script>
+</body>
+</html>
